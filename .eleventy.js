@@ -9,7 +9,7 @@ export default function (eleventyConfig) {
 
   return {
     htmlTemplateEngine: "njk",
-    pathPrefix: "/prefix/",
+    pathPrefix: "/MorgansJournals/",
 
     dir: {
       input: ".",
