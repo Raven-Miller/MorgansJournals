@@ -1,0 +1,261 @@
+body,
+html {
+  overscroll-behavior: none;
+  text-wrap-mode: wrap;
+  font-family: "work sans", sans-serif;
+  font-size: 13pt;
+  line-height: 175%;
+  color: rgb(71, 71, 71);
+  margin: 0px 0% 0px 2%;
+}
+
+html {
+  background-color: rgb(230, 230, 230);
+}
+
+h1,
+h2,
+h3 {
+  font-family: "Charm", cursive;
+}
+h2 {
+  font-size: 18pt;
+}
+a {
+  color: rgb(100, 122, 96);
+}
+
+/* GRID */
+.gridContainer {
+  display: grid;
+  grid-template-columns: 6fr 1fr;
+  grid-template-rows: 0.02fr 1.5fr 3fr 1fr;
+  gap: 3%;
+  height: 100vh;
+}
+
+.breadcrumbs {
+  grid-column-start: 1;
+  grid-row-start: 1;
+  a {
+    color: rgb(71, 71, 71);
+    text-decoration: none;
+  }
+}
+a.activeLink {
+  color: rgb(126, 126, 126);
+}
+
+header {
+  text-align: center;
+  grid-column-start: 1;
+  grid-row-start: 2;
+  align-content: center;
+  font-size: 20pt;
+  .pageTitle {
+    text-align: center;
+    font-size: 20pt;
+    padding-top: 2%;
+  }
+}
+main {
+  padding: 20px;
+  grid-column-start: 1;
+  grid-row-start: 3;
+  margin: 0px 10% 0px 10%;
+}
+.des {
+  margin-bottom: 30px;
+}
+nav {
+  padding: 20px;
+  grid-column-start: 2;
+  grid-row-start: 1;
+  grid-row-end: 5;
+  background-color: rgb(218, 219, 233);
+  border-left: 2px solid rgb(184, 184, 184);
+
+  h2 {
+    padding: 6% 0px 3% 6%;
+    font-size: 19pt;
+    align-self: center;
+    margin: 4%;
+  }
+  a {
+    text-decoration: none;
+    color: rgb(83, 81, 92);
+    display: flex;
+  }
+}
+.navChildren {
+  padding-top: 40%;
+  display: flex;
+  flex-direction: column;
+  gap: 6%;
+  height: 80%;
+}
+footer {
+  padding: 2%;
+  padding-bottom: 0px;
+  grid-column-start: 1;
+  grid-row-start: 4;
+  font-size: 12pt;
+}
+
+/* PHOTOS */
+
+.photoGallery {
+  display: flex;
+  gap: 3%;
+  a {
+    text-decoration: none;
+    color: rgb(71, 71, 71);
+  }
+}
+.photoGalleryCard {
+  text-align: center;
+  padding-bottom: 6px;
+  border: 2px solid rgb(184, 184, 184);
+
+  img {
+    width: 200px;
+  }
+  div {
+    width: 250px;
+    height: 175px;
+    background-color: rgb(218 219 233);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+}
+
+/* TOOLBAR */
+
+/*
+.toolbar {
+  width: 100%;
+  padding: 1%;
+  margin-bottom: 30px;
+  border: 2px solid rgb(184, 184, 184);
+  display: flex;
+  gap: 2%;
+}
+button {
+  padding: 1%;
+  font-family: "work sans", sans-serif;
+  font-size: 12pt;
+  background-color: rgb(218, 219, 233);
+  border: 2px solid rgb(184, 184, 184);
+}
+button:hover {
+  background-color: rgb(230, 230, 230);
+  border: 2px solid rgb(184, 184, 184);
+  cursor: pointer;
+}
+*/
+
+/* BABBLING */
+
+.entry {
+  padding: 0.5% 0px 0.5% 0px;
+  border: 2px solid rgb(184, 184, 184);
+  margin: 3% 0px;
+
+  a {
+    text-decoration: none;
+  }
+}
+.entryData {
+  margin: 0px 10% 0px 5%;
+  display: flex;
+  justify-content: space-between;
+  gap: 2%;
+  color: rgb(71, 71, 71);
+}
+.entryTitle {
+  width: 50%;
+}
+.entryOtherData {
+  display: flex;
+  gap: 10%;
+  width: 80%;
+  justify-content: flex-end;
+  p {
+    width: max-content;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 1000px) {
+  body {
+    overflow-x: hidden;
+  }
+
+  body,
+  html {
+    margin: 8px;
+  }
+
+  .gridContainer {
+    display: block;
+  }
+
+  main {
+    margin: 0px;
+  }
+
+  header {
+    line-height: 80px;
+  }
+
+  nav {
+    justify-content: flex-start;
+    border: none;
+    background-color: rgb(230, 230, 230);
+    padding-left: 0px;
+    height: fit-content;
+    img {
+      width: 25px;
+    }
+    a {
+      width: 125px;
+    }
+  }
+  .navChildren {
+    flex-direction: row;
+    flex-wrap: wrap;
+    padding-top: 0;
+  }
+  .photoGallery {
+    flex-direction: column;
+  }
+  .photoGalleryCard {
+    margin-bottom: 10%;
+    div {
+      width: auto;
+    }
+  }
+
+  .entryData {
+    display: block;
+  }
+  .entryOtherData {
+    flex-wrap: wrap;
+    justify-content: left;
+    width: auto;
+  }
+
+  .mainText {
+    margin: 0px;
+  }
+  .des {
+    margin: 0px 0px 20px 0px;
+  }
+
+  footer {
+    font-size: 11pt;
+  }
+}

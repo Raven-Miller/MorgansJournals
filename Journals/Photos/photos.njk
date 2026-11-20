@@ -1,0 +1,24 @@
+---
+title: "Photos"
+layout: base.njk
+permalink: "/{{ title | slug }}/"
+eleventyNavigation:
+  key: Photos
+des: "This is the home for all my photos. The folders are sorted in reverse chronological order, with the newest ones appearing first. Each one opens a Google Drive folder with my photos. In each Google Drive, there will be a README markdown file with descriptions for all the photos."
+---
+
+<div class="photoGallery">
+  
+    {%- for folder in collections.photoFolders | reverse -%}
+      {% set folderOrder = collections.photoFolders | getCollectionItemIndex(folder) + 1 %}
+      <a href="{{ folder.data.driveLink }}" target="_blank">
+        <div class="photoGalleryCard">
+          <div>
+            <h3>{{ folder.data.title }}</h3>
+          </div>
+          <p> Folder {{ folderOrder }}</p>
+        </div>
+      </a>
+    {% endfor %}
+  
+</div>

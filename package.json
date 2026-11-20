@@ -1,7 +1,7 @@
 {
   "devDependencies": {
-    "@11ty/eleventy": "^3.1.2",
-    "gh-pages": "^6.3.0"
+    "@11ty/eleventy": "^3.1.6",
+    "gh-pages": "^6.1.1"
   },
   "scripts": {
     "deploy": "gh-pages -d _site",
@@ -9,5 +9,8 @@
     "start": "eleventy --serve",
     "type": "module"
   },
-  "type": "module"
+  "type": "module",
+  "dependencies": {
+    "@11ty/eleventy-navigation": "^1.0.5"
+  }
 }

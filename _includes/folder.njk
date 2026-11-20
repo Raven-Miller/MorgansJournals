@@ -1,0 +1,21 @@
+---
+layout: base.njk
+---
+
+{% set collectionName = folderTag %}
+{% set col = collections[collectionName] %}
+
+{%- for entry in col | sort(false, false, 'data.type') -%}
+    <div class="entry">
+        <a href="{{ entry.page.url }}">
+            <div class="entryData">
+                <h3 class="entryTitle"> {{ entry.data.title }}</h3>
+                <div class="entryOtherData">
+                    <p> {{ entry.data.des }} </p>
+                    <p> {{ entry.data.fakeDate }}</p>
+                    <p> {{ entry.data.type | capitalize }} </p>
+                </div>
+            </div>
+        </a>
+    </div>
+{%- endfor-%}
