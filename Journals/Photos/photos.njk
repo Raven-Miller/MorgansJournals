@@ -2,23 +2,55 @@
 title: "Photos"
 layout: base.njk
 permalink: "/{{ title | slug }}/"
-eleventyNavigation:
-  key: Photos
-des: "This is the home for all my photos. The folders are sorted in reverse chronological order, with the newest ones appearing first. Each one opens a Google Drive folder with my photos. In each Google Drive, there will be a README markdown file with descriptions for all the photos."
+eleventyNavigation: { "key": "Photos" }
 ---
 
-<div class="photoGallery">
-  
-    {%- for folder in collections.photoFolders | reverse -%}
-      {% set folderOrder = collections.photoFolders | getCollectionItemIndex(folder) + 1 %}
-      <a href="{{ folder.data.driveLink }}" target="_blank">
+<p class="des">This is the home for all my photos. The folders are sorted in reverse chronological order, with the
+    newest ones
+    appearing first. Each one opens a Google Drive folder with my photos. In each Google Drive, there will be a README
+    markdown file with descriptions for all the photos.</p>
+
+<!-- excerpt -->
+
+{# PINNED #}
+
+{% for folder in collections.photoFolders %}
+{% if folder.data.pinned !== empty %}
+<h2>Pinned</h2>
+{% endif %}
+{% endfor %}
+
+<div class="photoGallery pinned">
+    {%- for folder in collections.photoFolders -%}
+    {% if folder.data.pinned !== empty %}
+    {% set folderOrder = collections.photoFolders | getCollectionItemIndex(folder) + 1 %}
+    <a href="{{ folder.data.driveLink }}" target="_blank">
         <div class="photoGalleryCard">
-          <div>
-            <h3>{{ folder.data.title }}</h3>
-          </div>
-          <p> Folder {{ folderOrder }}</p>
+            <div>
+                <h3>{{ folder.data.title }}</h3>
+            </div>
+            <p> Folder {{ folderOrder }}</p>
         </div>
-      </a>
+    </a>
+    {% endif %}
     {% endfor %}
-  
+</div>
+
+<hr class="pinnedDivider">
+
+{# REGULAR #}
+<div class="photoGallery">
+    {%- for folder in collections.photoFolders -%}
+    {% if folder.data.pinned == empty or false %}
+    {% set folderOrder = collections.photoFolders | getCollectionItemIndex(folder) + 1 %}
+    <a href="{{ folder.data.driveLink }}" target="_blank">
+        <div class="photoGalleryCard">
+            <div>
+                <h3>{{ folder.data.title }}</h3>
+            </div>
+            <p> Folder {{ folderOrder }}</p>
+        </div>
+    </a>
+    {% endif %}
+    {% endfor %}
 </div>

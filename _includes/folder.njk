@@ -5,17 +5,58 @@ layout: base.njk
 {% set collectionName = folderTag %}
 {% set col = collections[collectionName] %}
 
-{%- for entry in col | sort(false, false, 'data.type') -%}
-    <div class="entry">
+{# PINNED #}
+
+{% for entry in col %}
+{% if entry.data.pinned !== empty %}
+<h2>Pinned</h2>
+{% endif %}
+{% endfor %}
+
+<div>
+    {% for entry in col %}
+    {% if entry.data.pinned !== empty %}
+
+    <div class="entry pinned">
         <a href="{{ entry.page.url }}">
             <div class="entryData">
                 <h3 class="entryTitle"> {{ entry.data.title }}</h3>
+
                 <div class="entryOtherData">
-                    <p> {{ entry.data.des }} </p>
+                    {% if entry.data.tws != null %}
+                    <p> TWs: {{ entry.data.tws | join(", ") | truncate(40) }}</p>
+                    {% endif %}
+                    <p> {{ entry.data.des | truncate(40) }} </p>
                     <p> {{ entry.data.fakeDate }}</p>
                     <p> {{ entry.data.type | capitalize }} </p>
                 </div>
             </div>
         </a>
     </div>
+
+    {% endif %}
+    {% endfor %}
+</div>
+<hr class="pinnedDivider">
+{# REGULAR #}
+{%- for entry in col | sort(false, false, 'data.pinned') | sort(false, false, 'data.type') -%}
+{% if entry.data.pinned == empty %}
+<div class="entry">
+    <a href="{{ entry.page.url }}">
+        <div class="entryData">
+            <h3 class="entryTitle"> {{ entry.data.title }}</h3>
+
+            <div class="entryOtherData">
+                {% if entry.data.tws != null %}
+                <p> TWs: {{ entry.data.tws | join(", ") | truncate(40) }}</p>
+                {% endif %}
+                <p> {{ entry.data.des | truncate(40) }} </p>
+                <p> {{ entry.data.fakeDate }}</p>
+                <p> {{ entry.data.type | capitalize }} </p>
+            </div>
+        </div>
+
+    </a>
+</div>
+{% endif %}
 {%- endfor-%}

@@ -1,30 +1,33 @@
 ---
 eleventyNavigation:
-    key: empty
+- key: empty
 ---
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="{{ '/styles/style.css' }}">
-    <link rel="shortcut icon" href="{{ '/Images/favicon.png' }}" type="image/x-icon">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    
-    <link href="https://fonts.googleapis.com/css2?family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Charm:wght@400;700&display=swap" rel="stylesheet">
-    
-    <title>{{ title }} </title>
-</head>
-<body>
-    <div class="gridContainer">
-        <div class="breadcrumbs">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="{{ '/styles/style.css' }}">
+        <link rel="shortcut icon" href="{{ '/Images/favicon.png' }}" type="image/x-icon">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+        <link href="https://fonts.googleapis.com/css2?family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap"
+            rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Charm:wght@400;700&display=swap" rel="stylesheet">
+
+        <title>{{ title }} | Morgan's Journals</title>
+    </head>
+
+    <body>
+        <div class="gridContainer">
+            <div class="breadcrumbs" role="breadcrumb navigation">
                 {% set currentPageKey = eleventyNavigation.key %}
                 {% set navPages = collections.all | eleventyNavigationBreadcrumb(currentPageKey, {includeSelf: true }, { allowMissing: true }) %}
-                <p>
+                <p role="breadcrumb navigation">
                     {%- for entry in navPages %}
-                    <a {% if entry.url == page.url %} class="activeLink"{% endif %} href="{{ entry.url }}">
+                    <a {% if entry.url == page.url %} class="activeLink" {% endif %} href="{{ entry.url }}">
                         {{ entry.title }}
                     </a>
                     {% if entry.url != page.url %}
@@ -32,75 +35,84 @@ eleventyNavigation:
                     {% endif %}
                     {%- endfor %}
                 </p>
-                
-                
+
             </div>
 
-        <header>
+            <header>
                 <h1>Morgan's Journals</h1>
                 <h2 class="pageTitle">{{ title }}</h2>
-        </header>
-        
-        
-        
-        <nav>
-           <div class="navChildren">
-                <a href="{{ '/home/'}}">
-                    {% if title == 'Home' %}
+
+            </header>
+
+            <nav>
+                <div class="navChildren">
+                    <a href="{{ '/home/'}}">
+                        {% if title == 'Home' %}
                         <img src="{{ '/Images/antlers.svg' }}" alt="Icon" width="40px">
-                    {% endif %}
-                <h2>Home</h2>
-                </a>
+                        {% endif %}
+                        <h2>Home</h2>
+                    </a>
 
-                <a href="{{ '/photos/' }}">
-                    {% if title == 'Photos' %}
+                    <a href="{{ '/photos/' }}">
+                        {% if title == 'Photos' %}
                         <img src="{{ '/Images/antlers.svg' }}" alt="Icon" width="40px">
-                    {% endif %}
-                <h2>Photos</h2>
-                </a>
+                        {% endif %}
+                        <h2>Photos</h2>
+                    </a>
 
-                <a href="{{ '/babbling/'}}">
-                    {% if title == 'Babbling' %}
+                    <a href="{{ '/babbling/'}}">
+                        {% if title == 'Babbling' or tags[0] == "babblingEntries"%}
                         <img src="{{ '/Images/antlers.svg' }}" alt="Icon" width="40px">
-                    {% endif %}
-                    <h2>Babbling</h2>
-                </a>
+                        {% endif %}
+                        <h2>Babbling</h2>
+                    </a>
 
-                <a href="{{ '/vent/'}}">
-                    {% if title == 'Vent' %}
+                    <a href="{{ '/vent/'}}">
+                        {% if title == 'Vent' or tags[0] == "ventEntries" %}
                         <img src="{{ '/Images/antlers.svg' }}" alt="Icon" width="40px">
-                    {% endif %}
-                    <h2>Vent</h2>
-                </a>
-                
-                <a href="{{ '/lists/'}}">
-                    {% if title == 'Lists' %}
+                        {% endif %}
+                        <h2>Vent</h2>
+                    </a>
+
+                    <a href="{{ '/lists/'}}">
+                        {% if title == 'Lists' or tags[0] == "listEntries" %}
                         <img src="{{ '/Images/antlers.svg' }}" alt="Icon" width="40px">
+                        {% endif %}
+                        <h2>Lists</h2>
+                    </a>
+                </div>
+            </nav>
+
+            <main>
+
+                {% if des != empty %}
+                <div class="des">
+                    {% if tws != empty %}<p>TWs: {{ tws | join(", ") }}</p>{% endif %}
+                    <p>{{ des }}</p>
+
+                </div>
+                {% endif %}
+
+                <div {% if tags == "listEntries" %} class="mainText listEntries" {% else %} class="mainText">
                     {% endif %}
-                    <h2>Lists</h2>
-                </a>
-            </div>
-        </nav>
+                    {{ content | safe }}
+                </div>
+            </main>
 
-        <main>
-            <div class="des">
-                {{ des }}
-            </div>
 
-            <div class="mainText">
-                {{ content | safe }}
-            </div>
-        </main>
 
-        
+            <footer>
+                <p>In This Dull Town is a project created by IAM, and protected under a creative commons attribution
+                    non-commercial sharealike 4.0 international license. This is one piece of the project. This part was
+                    hand-coded with no AI used.
+                    Please credit me if you make any derivitive work. I would love to see it too! Message me and see the
+                    rest of ITDT at <a href="https://itdt-content.tumblr.com/"
+                        target="_blank">https://itdt-content.tumblr.com/</a>
+                </p>
+            </footer>
 
-        <footer>
-            <p>In This Dull Town is a project created by IAM, and protected under a creative commons attribution non-commercial sharealike 4.0 international license. This is one piece of the project. This part was hand-coded with no AI used.
-            Please credit me if you make any derivitive work. I would love to see it too! Message me and see the rest of ITDT at <a href="https://itdt-content.tumblr.com/" target="_blank">https://itdt-content.tumblr.com/</a>
-            </p>
-        </footer>
+        </div>
+        <script src="{{ '/script.js' }}"></script>
+    </body>
 
-    </div>
-    <script src="{{ '/script.js' }}"></script>
-</body>
 </html>

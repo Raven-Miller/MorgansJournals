@@ -22,7 +22,7 @@ h2 {
   font-size: 18pt;
 }
 a {
-  color: rgb(100, 122, 96);
+  color: rgb(75, 92, 72);
 }
 
 /* GRID */
@@ -43,7 +43,7 @@ a {
   }
 }
 a.activeLink {
-  color: rgb(126, 126, 126);
+  color: rgb(94, 94, 94);
 }
 
 header {
@@ -64,9 +64,19 @@ main {
   grid-row-start: 3;
   margin: 0px 10% 0px 10%;
 }
-.des {
-  margin-bottom: 30px;
+.mainText {
+  p {
+    padding-left: 15px;
+  }
+  p.des {
+    margin-bottom: 50px;
+    padding-left: 0px;
+  }
+  .photoGallery p {
+    padding-left: 0px;
+  }
 }
+
 nav {
   padding: 20px;
   grid-column-start: 2;
@@ -91,8 +101,10 @@ nav {
   padding-top: 40%;
   display: flex;
   flex-direction: column;
-  gap: 6%;
-  height: 80%;
+  gap: 40px;
+  /* height: 80%; */
+  position: sticky;
+  top: 0;
 }
 footer {
   padding: 2%;
@@ -106,6 +118,7 @@ footer {
 
 .photoGallery {
   display: flex;
+  margin-left: 15px;
   gap: 3%;
   a {
     text-decoration: none;
@@ -133,14 +146,15 @@ footer {
 
 /* TOOLBAR */
 
-/*
 .toolbar {
   width: 100%;
-  padding: 1%;
   margin-bottom: 30px;
   border: 2px solid rgb(184, 184, 184);
   display: flex;
   gap: 2%;
+  input {
+    height: 20px;
+  }
 }
 button {
   padding: 1%;
@@ -154,9 +168,8 @@ button:hover {
   border: 2px solid rgb(184, 184, 184);
   cursor: pointer;
 }
-*/
 
-/* BABBLING */
+/* (BABBLING, VENT, LISTS) ENTRIES */
 
 .entry {
   padding: 0.5% 0px 0.5% 0px;
@@ -167,6 +180,12 @@ button:hover {
     text-decoration: none;
   }
 }
+.entry.pinned {
+  background-color: rgb(218, 219, 233);
+}
+.pinnedDivider {
+  margin: 6% 0px;
+}
 .entryData {
   margin: 0px 10% 0px 5%;
   display: flex;
@@ -175,16 +194,33 @@ button:hover {
   color: rgb(71, 71, 71);
 }
 .entryTitle {
-  width: 50%;
+  width: 30%;
 }
 .entryOtherData {
   display: flex;
-  gap: 10%;
+  gap: 5%;
   width: 80%;
   justify-content: flex-end;
   p {
     width: max-content;
   }
+}
+
+/* LISTS */
+.listEntries {
+  /* ul {
+    column-count: 3;
+    column-gap: 10%;
+  }
+  ul ul {
+    column-count: 1;
+  } */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* background-color: rgb(218, 219, 233);
+  width: 50%; */
+  /* flexbox with background colors, think google keep kind of grid */
 }
 
 /* MOBILE */
@@ -246,6 +282,12 @@ button:hover {
     flex-wrap: wrap;
     justify-content: left;
     width: auto;
+  }
+
+  .listEntries {
+    ul {
+      column-count: 1;
+    }
   }
 
   .mainText {

@@ -11,6 +11,9 @@
   },
   "type": "module",
   "dependencies": {
-    "@11ty/eleventy-navigation": "^1.0.5"
+    "@11ty/eleventy-navigation": "^1.0.5",
+    "cheerio": "^1.2.0",
+    "remark": "^15.0.1",
+    "remark-sectionize": "^2.1.0"
   }
 }

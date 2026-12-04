@@ -1,23 +1,8 @@
 ---
 title: "Babbling"
-layout: base.njk
+layout: folder.njk
 permalink: "/{{ title | slug }}/"
-eleventyNavigation:
-  key: Babbling
+eleventyNavigation: {"key": "Babbling"}
 des: "This is the page for babbling. All my random thoughts live here."
+folderTag: "babblingEntries"
 ---
-
-{%- for entry in collections.babblingEntries | sort(false, false, 'data.type') -%}
-    <div class="entry">
-        <a href="{{ entry.page.url }}">
-            <div class="entryData">
-                <h3 class="entryTitle"> {{ entry.data.title }}</h3>
-                <div class="entryOtherData">
-                    <p> {{ entry.data.des }} </p>
-                    <p> {{ entry.data.fakeDate }}</p>
-                    <p> {{ entry.data.type | capitalize }} </p>
-                </div>
-            </div>
-        </a>
-    </div>
-{%- endfor-%}
